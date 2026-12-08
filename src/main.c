@@ -61,9 +61,10 @@ int	main(int ac, char **av)
 	t_targets	targets;
 
 	if (ac != 5)
-		return (print_error("Error: Wrong number of arguments"));
+		return (print_error("ft_malcolm: usage: ft_malcolm "
+				"<source ip> <source mac> <target ip> <target mac>"));
 	if (!parse_user_inputs(av, &targets))
-		return (print_error("Error: Wrong IP(s) or MAC(s)"));
+		return (1);
 	if (!open_raw_socket(&sockinfos))
 		return (1);
 	if (!configure_signal())
@@ -77,6 +78,7 @@ int	main(int ac, char **av)
 		return (close_and_return(&sockinfos, 0));
 	if (!send_arp_reply(&sockinfos, &targets))
 		return (close_and_return(&sockinfos, 1));
+	printf("Exiting program...\n");
 	close(sockinfos.sock);
 	return (0);
 }

@@ -49,10 +49,9 @@ static int	iterate_interfaces(t_sockinfos *sockinfos, struct ifaddrs *ifa,
 			if (ifindex && (!wanted_index || ifindex == (unsigned)wanted_index))
 			{
 				if (wanted_index)
-				{
 					sockinfos->if_index = ifindex;
-					printf("Interface selected: %s\n", ifa->ifa_name);
-				}
+				else
+					printf("Found available interface: %s\n", ifa->ifa_name);
 				return (SUCCESS);
 			}
 		}

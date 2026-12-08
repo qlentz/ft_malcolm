@@ -51,6 +51,8 @@ int	send_arp_reply(t_sockinfos *sockinfos, t_targets *targets)
 	ssize_t				bytes;
 
 	create_arp_reply(&reply, targets);
+	printf("Now sending an ARP reply to the target address with spoofed source,"
+		" please wait...\n");
 	ft_memset(&socket_address, 0, sizeof(struct sockaddr_ll));
 	socket_address.sll_family = AF_PACKET;
 	socket_address.sll_ifindex = sockinfos->if_index;
@@ -61,6 +63,7 @@ int	send_arp_reply(t_sockinfos *sockinfos, t_targets *targets)
 			(struct sockaddr *)&socket_address, sizeof(struct sockaddr_ll));
 	if (!check_send_result(bytes, sizeof(reply)))
 		return (ERROR);
-	printf("ARP reply sent.\n");
+	printf("Sent an ARP reply packet, "
+		"you may now check the arp table on the target.\n");
 	return (SUCCESS);
 }

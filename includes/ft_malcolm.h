@@ -54,11 +54,8 @@ typedef struct s_targets
 
 int				mac_string_to_bytes(const char *mac_str, uint8_t *mac_bytes);
 void			mac_bytes_to_string(const uint8_t *mac_bytes, char *mac_str);
-int				is_valid_mac_address(const char *mac_str);
-int				mac_equal(uint8_t *m1, uint8_t *m2);
 int				is_arp_request(t_arp_packet *pack);
 int				is_arp_target(t_arp_packet *arp, t_targets *targets);
-void			print_arp_packet(const t_arp_packet *packet);
 void			create_arp_reply(t_arp_packet *reply, const t_targets *tar);
 int				open_raw_socket(t_sockinfos *sockinfos);
 int				print_error(const char *message);

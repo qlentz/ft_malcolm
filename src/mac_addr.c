@@ -48,24 +48,3 @@ void	mac_bytes_to_string(const uint8_t *mac_bytes, char *mac_str)
 	sprintf(mac_str, "%02x:%02x:%02x:%02x:%02x:%02x", mac_bytes[0],
 		mac_bytes[1], mac_bytes[2], mac_bytes[3], mac_bytes[4], mac_bytes[5]);
 }
-
-int	is_valid_mac_address(const char *mac_str)
-{
-	uint8_t	mac_bytes[6];
-
-	return (mac_string_to_bytes(mac_str, mac_bytes));
-}
-
-int	mac_equal(uint8_t *m1, uint8_t *m2)
-{
-	int	i;
-
-	i = 0;
-	while (i < 6)
-	{
-		if (m1[i] != m2[i])
-			return (ERROR);
-		i++;
-	}
-	return (SUCCESS);
-}

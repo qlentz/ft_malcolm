@@ -39,13 +39,26 @@ int	is_arp_request(t_arp_packet *pack)
 			ETH_ALEN) == 0);
 }
 
+static void	print_arp_request(const t_arp_packet *arp)
+{
+	char	mac[18];
+	char	ip[INET_ADDRSTRLEN];
+
+	mac_bytes_to_string(arp->arp_hdr.sender_mac, mac);
+	if (!inet_ntop(AF_INET, &arp->arp_hdr.sender_ip, ip, sizeof(ip)))
+		ft_strlcpy(ip, "invalid", sizeof(ip));
+	printf("An ARP request has been broadcast.\n");
+	printf("    mac address of request: %s\n", mac);
+	printf("    IP address of request: %s\n", ip);
+}
+
 int	is_arp_target(t_arp_packet *arp, t_targets *targets)
 {
 	if (ft_memcmp(arp->arp_hdr.sender_mac, targets->target_mac, 6) == 0
 		&& arp->arp_hdr.sender_ip == targets->target_ip
 		&& arp->arp_hdr.target_ip == targets->source_ip)
 	{
-		printf("ARP request received\n");
+		print_arp_request(arp);
 		return (1);
 	}
 	return (0);

@@ -35,14 +35,28 @@ int	open_raw_socket(t_sockinfos *sockinfos)
 	return (SUCCESS);
 }
 
+static int	ip_error(const char *arg)
+{
+	dprintf(2, "ft_malcolm: unknown host or invalid IP address: (%s).\n", arg);
+	return (ERROR);
+}
+
+static int	mac_error(const char *arg)
+{
+	dprintf(2, "ft_malcolm: invalid mac address: (%s)\n", arg);
+	return (ERROR);
+}
+
 int	parse_user_inputs(char **av, t_targets *targets)
 {
-	if (inet_pton(AF_INET, av[1], &targets->source_ip) != 1
-		|| inet_pton(AF_INET, av[3], &targets->target_ip) != 1)
-		return (ERROR);
-	if (!mac_string_to_bytes(av[2], targets->source_mac)
-		|| !mac_string_to_bytes(av[4], targets->target_mac))
-		return (ERROR);
+	if (inet_pton(AF_INET, av[1], &targets->source_ip) != 1)
+		return (ip_error(av[1]));
+	if (inet_pton(AF_INET, av[3], &targets->target_ip) != 1)
+		return (ip_error(av[3]));
+	if (!mac_string_to_bytes(av[2], targets->source_mac))
+		return (mac_error(av[2]));
+	if (!mac_string_to_bytes(av[4], targets->target_mac))
+		return (mac_error(av[4]));
 	return (SUCCESS);
 }
 
@@ -60,6 +74,6 @@ int	close_and_return(t_sockinfos *sockinfos, int status)
 
 int	interface_error(t_sockinfos *sockinfos)
 {
-	print_error("Error: No network Interface Found");
+	print_error("ft_malcolm: no network interface found");
 	return (close_and_return(sockinfos, 1));
 }
